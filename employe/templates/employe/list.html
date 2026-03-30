@@ -1,0 +1,30 @@
+{% extends "employe/base.html" %}
+
+{% block content %} 
+<div class="w-full bg-base-200 p-4 ">
+    <div class="mb-4">
+        <a href="{% url 'ajouter_employe' %}" class="btn btn-primary w-full">Ajouter un employé</a>
+    </div>
+    <div class="space-y-4 w-full">
+       {% for employe in employes %}
+            <div class="flex items-center justify-between w-full bg-base-100 rounded-lg p-4">
+                <div class="space-y-2">
+                    <p class="font-bold text-lg">{{ employe.nom }}</p>
+                    <p class="badge badge-soft badge-primary text-sm">{{ employe.email }}</p>
+                    <div class="flex gap-2">
+                        <p class="badge badge-soft badge-primary">{{ employe.poste }}</p>
+                        <p class="badge badge-dash badge-primary">{{ employe.salaire }} XOF</p>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <a href="{% url 'modifier_employe' id=employe.id %}" class="btn btn-primary btn-sm">Modifier</a>
+                    <a href="{% url 'supprimer_employe' id=employe.id %}" class="badge badge-soft badge-primary btn btn-sm">Supprimer</a>
+                </div>
+            </div>
+
+       {%endfor %}
+    </div>
+</div>
+
+
+{%endblock %}
